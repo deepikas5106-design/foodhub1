@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Need Food | FoodRedistribute</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="logo">
+        🍲 FoodRedistribute
+    </div>
+
+
+    <nav class="nav-links">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="index.html#about">
+            About
+        </a>
+
+        <a href="index.html#features">
+            Features
+        </a>
+
+        <a href="index.html#how-it-works">
+            How It Works
+        </a>
+
+        <a href="login.html">
+            Login
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     PAGE INTRO
+===================================================== -->
+
+<section class="food-request-hero">
+
+    <div class="food-request-hero-content">
+
+        <span class="hero-badge">
+            🤝 FOOD ASSISTANCE
+        </span>
+
+        <h1>Find Food for Your Organization</h1>
+
+        <p>
+            Sign in with an NGO account to browse available donations
+            and submit food requirements tied to your organization.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     AVAILABLE FOOD
+===================================================== -->
+
+<section class="available-food-section"
+         id="available-food">
+
+    <div class="section-title">
+
+        <span>
+            AVAILABLE FOOD
+        </span>
+
+        <h2>
+            Surplus Food Near You
+        </h2>
+
+        <p>
+            Browse food donations currently available
+            from our donors.
+        </p>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="food-search-container">
+
+        <input
+            type="text"
+            id="needFoodSearch"
+            placeholder="🔍 Search food..."
+            oninput="filterNeedFood()">
+
+
+        <select
+            id="needFoodType"
+            onchange="filterNeedFood()">
+
+            <option value="">
+                All Food
+            </option>
+
+            <option value="cooked">
+                Cooked Food
+            </option>
+
+            <option value="bakery">
+                Bakery
+            </option>
+
+            <option value="fruit">
+                Fruits
+            </option>
+
+            <option value="vegetable">
+                Vegetables
+            </option>
+
+            <option value="packaged">
+                Packaged Food
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <!-- FOOD CARDS -->
+
+    <div class="available-food-grid"
+         id="needFoodList">
+
+        <!-- JavaScript will add food here -->
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     REQUEST FOOD
+===================================================== -->
+
+<section class="donation-page"
+         id="request-food">
+
+    <div class="donation-container">
+
+
+        <div class="donation-heading">
+
+            <span>
+                FOOD REQUEST
+            </span>
+
+            <h1>
+                Request Food
+            </h1>
+
+            <p>
+                Tell us what food is needed. Your request
+                can help connect you with available surplus food.
+            </p>
+
+        </div>
+
+
+
+        <form id="foodRequestForm">
+            <h2>Food Requirement</h2>
+            <p>Food requests are saved to your NGO account.</p>
+            <div class="form-group">
+                <label for="requiredFood">Food type required</label>
+                <input
+                    type="text"
+                    id="requiredFood"
+                    name="food_type"
+                    placeholder="e.g. rice, cooked meals, bakery"
+                    required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="requiredQuantity">Quantity required</label>
+                    <input
+                        type="number"
+                        id="requiredQuantity"
+                        name="quantity_required"
+                        min="0.1"
+                        step="any"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label for="requiredServings">Servings required (optional)</label>
+                    <input
+                        type="number"
+                        id="requiredServings"
+                        name="servings_required"
+                        min="1"
+                        step="1">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="urgency">Urgency</label>
+                <select id="urgency" name="urgency" required>
+                    <option value="NORMAL">Normal</option>
+                    <option value="HIGH">High</option>
+                    <option value="URGENT">Urgent</option>
+                </select>
+            </div>
+
+            <button
+                type="submit"
+                class="donate-submit">
+
+                🤝 Submit Food Request
+
+            </button>
+
+
+            <p id="requestMessage" class="form-feedback" role="status" aria-live="polite"></p>
+
+
+        </form>
+
+    </div>
+
+</section>
+
+<section class="recent-section" id="my-food-requests">
+    <div class="section-heading-row">
+        <div>
+            <span class="card-label">YOUR SAVED REQUESTS</span>
+            <h2>My Food Requests</h2>
+        </div>
+        <button type="button" class="dashboard-action-button"
+                onclick="loadNGOFoodRequests()">Refresh requests</button>
+    </div>
+    <div class="donation-table-wrapper">
+        <table class="donation-table">
+            <thead>
+                <tr>
+                    <th>Food</th>
+                    <th>Quantity</th>
+                    <th>Servings</th>
+                    <th>Urgency · Status</th>
+                </tr>
+            </thead>
+            <tbody id="needFoodRequestList">
+                <tr><td colspan="4">Loading your food requests…</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div>
+
+        <h3>
+            🍲 FoodRedistribute
+        </h3>
+
+        <p>
+            Connecting surplus food with people in need.
+        </p>
+
+    </div>
+
+
+    <div>
+
+        <h4>
+            Quick Links
+        </h4>
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="donate.html">
+            Donate Food
+        </a>
+
+        <a href="login.html">
+            Login
+        </a>
+
+    </div>
+
+
+    <div>
+
+        <h4>
+            Our Mission
+        </h4>
+
+        <p>
+            Reduce food waste.
+            Feed communities.
+            Build a sustainable future.
+        </p>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        © 2026 FoodRedistribute.
+        AI-Based Smart Surplus Food Redistribution System.
+
+    </div>
+
+</footer>
+
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

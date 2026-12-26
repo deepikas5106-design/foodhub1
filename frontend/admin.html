@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | FoodHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-body admin-dashboard">
+
+    <aside class="sidebar">
+
+        <div class="dashboard-logo">
+            <span class="foodhub-brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M20.5 3.5C11.3 3.5 5 6.2 5 13.1c0 3.4 2.2 5.4 5.1 5.4 7 0 9.7-6.1 10.4-15Z" />
+                    <path d="M3.5 21c2.4-5.3 6.1-8.8 11.4-11.4" />
+                </svg>
+            </span>
+            <span class="foodhub-brand-name">Food<span>Hub</span></span>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Admin navigation">
+            <a href="admin.html" class="active">📊 Overview</a>
+            <a href="admin-users.html">👥 Users</a>
+            <a href="admin-ngos.html">🏥 NGOs</a>
+            <a href="admin-donations.html">🍱 Donations</a>
+            <a href="admin-deliveries.html">🚚 Deliveries</a>
+            <a href="admin-analytics.html">📈 Analytics</a>
+            <a href="admin-notifications.html">🔔 Notifications</a>
+            <a href="admin-profile.html">👤 Profile</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="index.html">🏠 Back to Website</a>
+            <a href="login.html" onclick="logoutUser()">🚪 Logout</a>
+        </div>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="dashboard-welcome">ADMIN DASHBOARD</p>
+                <h1>Welcome back, Administrator 👋</h1>
+                <p>Manage users, food flow, donations, and platform activity.</p>
+            </div>
+
+            <div class="dashboard-profile">
+                <div class="profile-avatar">🛡️</div>
+                <div>
+                    <strong>Admin</strong>
+                    <span>Platform Manager</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="dashboard-stats">
+            <div class="dashboard-stat-card">
+                <div class="stat-icon green">👥</div>
+                <div>
+                    <span>Total Users</span>
+                    <strong id="adminUsersTotal">Loading…</strong>
+                    <small>Platform members</small>
+                </div>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <div class="stat-icon orange">🍱</div>
+                <div>
+                    <span>Active Donations</span>
+                    <strong id="adminDonationsTotal">Loading…</strong>
+                    <small>Open and in-progress listings</small>
+                </div>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <div class="stat-icon blue">🚚</div>
+                <div>
+                    <span>Deliveries</span>
+                    <strong id="adminDeliveriesTotal">Loading…</strong>
+                    <small>Ongoing and closed</small>
+                </div>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <div class="stat-icon purple">♻️</div>
+                <div>
+                    <span>Completed Donations</span>
+                    <strong id="adminCompletedDonations">Loading…</strong>
+                    <small>Completed or delivered</small>
+                </div>
+            </div>
+        </section>
+        <p id="adminStatsMessage" class="form-feedback" role="status" aria-live="polite"></p>
+
+        <section class="dashboard-top-grid">
+            <div class="quick-action-card">
+                <div>
+                    <span class="card-label">SYSTEM OVERVIEW</span>
+                    <h2>Platform overview</h2>
+                    <p>Monitor food donations, NGO demand, delivery activity, and administrative metrics.</p>
+                </div>
+                <a href="admin-analytics.html" class="dashboard-action-button">View Reports</a>
+            </div>
+
+            <div class="notification-card">
+                <div class="card-heading">
+                    <h3>Admin shortcuts</h3>
+                </div>
+                <ul class="notification-list">
+                    <li><a href="admin-ngos.html">Review and verify NGOs</a></li>
+                    <li><a href="admin-users.html">Review platform users</a></li>
+                    <li><a href="admin-donations.html">Review donation listings</a></li>
+                    <li><a href="admin-deliveries.html">Review delivery progress</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <div class="section-title-row">
+                <h2>Admin Summary</h2>
+            </div>
+
+            <div class="table-card">
+                <table id="adminSummaryTable">
+                    <thead>
+                        <tr>
+                            <th>Module</th>
+                            <th>Records</th>
+                        </tr>
+                    </thead>
+                    <tbody><tr><td colspan="2">Loading summary…</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

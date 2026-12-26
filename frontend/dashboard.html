@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Donor Dashboard | FoodHub</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-body donor-dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="dashboard-logo">
+            <span class="donor-brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M20.5 3.5C11.3 3.5 5 6.2 5 13.1c0 3.4 2.2 5.4 5.1 5.4 7 0 9.7-6.1 10.4-15Z" />
+                    <path d="M3.5 21c2.4-5.3 6.1-8.8 11.4-11.4" />
+                </svg>
+            </span>
+            <span class="donor-brand-name">Food<span>Hub</span></span>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Donor dashboard">
+
+            <a href="#" class="active" aria-current="page">
+                <svg class="donor-nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" /></svg>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="donate.html">
+                <svg class="donor-nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10.5h16l-1.2 9H5.2L4 10.5Z" /><path d="M8 10.5 12 4l4 6.5M8 15h8" /></svg>
+                <span>Donate Food</span>
+            </a>
+
+            <a href="need_food.html">
+                <svg class="donor-nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" /><path d="m16 16 4.5 4.5M8.2 11h5.2M10.8 8.4v5.2" /></svg>
+                <span>Find Food</span>
+            </a>
+
+            <a href="#recent-donations">
+                <svg class="donor-nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.5h10a2 2 0 0 1 2 2v13H5v-13a2 2 0 0 1 2-2Z" /><path d="M9 4.5V3h6v1.5M8.5 10h7M8.5 14h7" /></svg>
+                <span>My Donations</span>
+            </a>
+
+            <a href="notifications.html">
+                <svg class="donor-nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" /></svg>
+                <span>Notifications</span>
+            </a>
+
+            <a href="#impact">
+                <svg class="donor-nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19.5V12m5.3 7.5V5m5.4 14.5v-9m5.3 9V8" /><path d="M2.5 20.5h19" /></svg>
+                <span>My Impact</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="index.html">
+                <svg class="donor-nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10H14v-6h-4v6H3.5V10Z" /></svg>
+                <span>Back to Website</span>
+            </a>
+
+            <a href="login.html" onclick="logoutUser()">
+                <svg class="donor-nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10M14 16l4-4-4-4m4 4H9" /></svg>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="dashboard-main">
+
+        <!-- TOP BAR -->
+
+        <header class="dashboard-header">
+
+            <div>
+
+                <p class="dashboard-welcome">
+                    DONOR DASHBOARD
+                </p>
+
+                <h1>
+                    Welcome back! 👋
+                </h1>
+
+                <p>
+                    Every good meal deserves a second chance. Here's the difference you're making.
+                </p>
+
+            </div>
+
+            <div class="dashboard-profile">
+
+                <div class="profile-avatar" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5" /><path d="M4.5 20a7.5 7.5 0 0 1 15 0" /></svg>
+                </div>
+
+                <div class="donor-profile-copy">
+                    <strong>Food Donor</strong>
+                    <span><i aria-hidden="true"></i> Community food partner</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+
+        <section class="dashboard-stats">
+
+            <div class="dashboard-stat-card donor-stat-donations">
+
+                <div class="stat-icon green" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M4 10.5h16l-1.2 9H5.2L4 10.5Z" /><path d="M8 10.5 12 4l4 6.5M8 15h8" /></svg>
+                </div>
+
+                <div>
+                    <span>Total Donations</span>
+                    <strong id="donorTotalDonations">--</strong>
+                    <small>All donations submitted</small>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat-card donor-stat-servings">
+
+                <div class="stat-icon orange" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16a8 8 0 0 1-16 0ZM12 4v3M5.5 6.5 8 9m10.5-2.5L16 9" /></svg>
+                </div>
+
+                <div>
+                    <span>Estimated Servings</span>
+                    <strong id="donorServings">--</strong>
+                    <small>Across your donations</small>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat-card donor-stat-completed">
+
+                <div class="stat-icon blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.5" /><circle cx="12" cy="12" r="9" /></svg>
+                </div>
+
+                <div>
+                    <span>Completed Donations</span>
+                    <strong id="donorCompletedDonations">--</strong>
+                    <small>Marked delivered</small>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat-card donor-stat-saved">
+
+                <div class="stat-icon purple" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="m12 3 3.1 5.4h-3.2l-1.7 2.9M20.5 12l-3.1 5.4-1.6-2.8h-3.4M3.5 12l3.1-5.4 1.6 2.8h3.4" /><path d="m13.7 5.8 1.4 2.6-2.9.1M17.4 14.8l-1.5 2.5-1.3-2.6M6.6 9.2l1.5-2.5 1.3 2.6" /></svg>
+                </div>
+
+                <div>
+                    <span>Food Saved</span>
+                    <strong id="donorFoodSaved">--</strong>
+                    <small>Total quantity donated</small>
+                </div>
+
+            </div>
+
+        </section>
+
+<!-- REWARD POINTS -->
+
+        <section class="dashboard-stats">
+
+            <div class="dashboard-stat-card donor-stat-rewards">
+
+                <div class="stat-icon orange" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" /></svg>
+                </div>
+
+                <div>
+
+                    <span>Reward Points</span>
+
+                    <strong id="rewardPointsValue">
+                        —
+                    </strong>
+
+                    <small>
+                        Earned from completed donations
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- ACTION + NOTIFICATION -->
+
+        <section class="dashboard-top-grid">
+
+
+            <!-- QUICK ACTION -->
+
+            <div class="quick-action-card">
+
+                <div>
+
+                    <span class="card-label">
+                        MAKE AN IMPACT
+                    </span>
+
+                    <h2>
+                        Have surplus food?
+                    </h2>
+
+                    <p>
+                        Donate your extra food and help someone
+                        in need today.
+                    </p>
+
+                </div>
+
+                <a href="donate.html"
+                   class="dashboard-action-button">
+
+                    + Donate Food
+
+                </a>
+
+            </div>
+
+
+            <!-- NOTIFICATION -->
+
+            <div class="notification-card" id="notifications">
+
+                <div class="card-heading">
+
+                    <h3>
+                        <svg class="donor-section-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" /></svg>
+                        Notifications
+                    </h3>
+
+                    <span class="notification-count" id="notificationCount">0</span>
+
+                </div>
+
+                <p id="notificationFeedback" class="form-feedback" role="status"></p>
+                <div id="notificationList"><p>Loading notifications…</p></div>
+                <a class="dashboard-action-button" href="notifications.html">View all notifications</a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+     RECENT DONATIONS
+========================= -->
+
+<section class="recent-section" id="recent-donations">
+
+    <div class="section-heading-row">
+
+        <div>
+
+            <span class="card-label">
+                DONATION ACTIVITY
+            </span>
+
+            <h2>
+                Recent Donations
+            </h2>
+
+        </div>
+
+        <button type="button" class="dashboard-action-button"
+                onclick="loadDonorDashboard()">Refresh donations</button>
+
+    </div>
+
+
+    <div class="donation-table-wrapper">
+
+        <table class="donation-table">
+
+            <thead>
+
+                <tr>
+                    <th>Food</th>
+                    <th>Quantity</th>
+                    <th>Created</th>
+                    <th>Pickup Location</th>
+                    <th>Expiry</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Pickup QR</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody id="donationList">
+            </tbody>
+
+        </table>
+
+    </div>
+    <div id="donorPickupQR" class="pickup-qr-panel" hidden aria-live="polite"></div>
+    <p id="pickupQRFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+
+</section>
+
+
+<!-- =========================
+     IMPACT
+========================= -->
+
+<section class="impact-card" id="impact">
+
+    <div class="impact-content">
+
+        <span class="card-label">
+            YOUR CONTRIBUTION
+        </span>
+
+        <h2>
+            You're making a difference 🌱
+        </h2>
+
+        <p>
+            Your donations have helped save food and
+            are tracked from submission through delivery.
+        </p>
+
+    </div>
+
+
+    <div class="impact-number">
+
+        <strong id="donorImpactServings">--</strong>
+
+        <span>
+            estimated servings donated
+        </span>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

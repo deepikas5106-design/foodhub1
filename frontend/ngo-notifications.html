@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | FoodHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body ngo-notifications">
+    <aside class="sidebar">
+        <div class="dashboard-logo">
+            <span class="foodhub-brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M20.5 3.5C11.3 3.5 5 6.2 5 13.1c0 3.4 2.2 5.4 5.1 5.4 7 0 9.7-6.1 10.4-15Z" />
+                    <path d="M3.5 21c2.4-5.3 6.1-8.8 11.4-11.4" />
+                </svg>
+            </span>
+            <span class="foodhub-brand-name">Food<span>Hub</span></span>
+        </div>
+        <nav class="sidebar-nav" aria-label="NGO dashboard">
+            <a href="ngo_dashboard.html">📊 Dashboard</a>
+            <a href="ngo_dashboard.html#available-food">🔍 Find Food</a>
+            <a href="ngo_dashboard.html#requests">📦 My Requests</a>
+            <a href="ngo_dashboard.html#pickups">🚚 Pickups</a>
+            <a class="active" href="ngo-notifications.html">🔔 Notifications</a>
+            <a href="ngo_dashboard.html#impact">📈 NGO Impact</a>
+            <a href="ngo_dashboard.html#ngoProfileForm">👤 Organization Profile</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="index.html">🏠 Back to Website</a>
+            <a href="login.html" onclick="logoutUser()">🚪 Logout</a>
+        </div>
+    </aside>
+    <main class="dashboard-main">
+        <header class="dashboard-header">
+            <div>
+                <p class="dashboard-welcome">NGO AREA</p>
+                <h1>Notifications</h1>
+                <p>Updates about donation claims and deliveries.</p>
+            </div>
+        </header>
+        <section class="notification-card page-card" aria-live="polite">
+            <div class="card-heading">
+                <h2>Your notifications</h2>
+                <button class="volunteer-refresh-button" type="button"
+                        onclick="loadNotifications()">Refresh</button>
+                <span class="notification-count" id="notificationCount">0</span>
+            </div>
+            <p id="notificationFeedback" class="form-feedback" role="status"></p>
+            <div id="notificationList"><p>Loading notifications…</p></div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

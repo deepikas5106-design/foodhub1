@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NGO Dashboard | FoodHub</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-body ngo-dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="dashboard-logo">
+            <span class="foodhub-brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M20.5 3.5C11.3 3.5 5 6.2 5 13.1c0 3.4 2.2 5.4 5.1 5.4 7 0 9.7-6.1 10.4-15Z" />
+                    <path d="M3.5 21c2.4-5.3 6.1-8.8 11.4-11.4" />
+                </svg>
+            </span>
+            <span class="foodhub-brand-name">Food<span>Hub</span></span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#" class="active">
+                📊 Dashboard
+            </a>
+
+            <a href="#available-food">
+                🔍 Find Food
+            </a>
+
+            <a href="#requests">
+                📦 My Requests
+            </a>
+
+            <a href="#food-requests">
+                🥗 Food Requests
+            </a>
+
+            <a href="#pickups">
+                🚚 Pickups
+            </a>
+
+            <a href="ngo-notifications.html">
+                🔔 Notifications
+            </a>
+
+            <a href="#impact">
+                📈 NGO Impact
+            </a>
+
+            <a href="#ngoProfileForm">
+                👤 Organization Profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="index.html">
+                🏠 Back to Website
+            </a>
+
+            <a href="login.html"
+               onclick="logoutUser()">
+                🚪 Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="dashboard-main">
+
+        <!-- HEADER -->
+
+        <header class="dashboard-header">
+
+            <div>
+
+                <p class="dashboard-welcome">
+                    NGO DASHBOARD
+                </p>
+
+                <h1>
+                    Welcome back! 🤝
+                </h1>
+
+                <p>
+                    Find available surplus food and help your community.
+                </p>
+
+            </div>
+
+
+            <div class="dashboard-profile">
+
+                <div class="profile-avatar">
+                    🤝
+                </div>
+
+                <div>
+
+                    <strong id="ngoDisplayName">Your organization</strong>
+
+                    <span id="ngoVerificationStatus">
+                        Organization account
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+
+        <section class="dashboard-stats">
+
+            <div class="dashboard-stat-card">
+
+                <div class="stat-icon green">
+                    🍱
+                </div>
+
+                <div>
+
+                    <span>Food Received</span>
+
+                    <strong id="ngoFoodReceived">
+                        --
+                    </strong>
+
+                    <small>
+                        Donations received
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat-card">
+
+                <div class="stat-icon orange">
+                    🍽️
+                </div>
+
+                <div>
+
+                    <span>Meals Distributed</span>
+
+                    <strong id="ngoMeals">
+                        --
+                    </strong>
+
+                    <small>
+                        Meals received
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat-card">
+
+                <div class="stat-icon blue">
+                    👥
+                </div>
+
+                <div>
+
+                    <span>Active Pickups</span>
+
+                    <strong id="ngoPeople">
+                        --
+                    </strong>
+
+                    <small>
+                        Awaiting receipt or delivery
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat-card">
+
+                <div class="stat-icon purple">
+                    ♻️
+                </div>
+
+                <div>
+
+                    <span>Food Rescued</span>
+
+                    <strong id="ngoFoodKg">
+                        --
+                    </strong>
+
+                    <small>
+                        Completed donations measured in kg
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="recent-section ngo-profile-section">
+            <div class="section-heading-row">
+                <div>
+                    <span class="card-label">ORGANIZATION DETAILS</span>
+                    <h2>Pickup and delivery location</h2>
+                    <p>Use your real address and coordinates to enable route display.</p>
+                </div>
+            </div>
+
+            <form id="ngoProfileForm" class="ngo-profile-form">
+                <label>
+                    Organization name
+                    <input id="ngoOrganizationName" type="text" maxlength="150" required>
+                </label>
+                <label>
+                    Registration number
+                    <input id="ngoRegistrationNumber" type="text" maxlength="100">
+                </label>
+                <label>
+                    Address
+                    <input id="ngoAddress" type="text" maxlength="255" required>
+                </label>
+                <label>
+                    City
+                    <input id="ngoCity" type="text" maxlength="100">
+                </label>
+                <label>
+                    Pincode
+                    <input id="ngoPincode" type="text" maxlength="10">
+                </label>
+                <label>
+                    Food types required
+                    <input id="ngoFoodTypes" type="text" placeholder="e.g. cooked, bakery, dairy">
+                </label>
+                <label>
+                    Capacity
+                    <input id="ngoCapacity" type="number" min="0" step="1" value="0">
+                </label>
+                <div class="ngo-location-picker">
+                    <strong>Calculate location coordinates</strong>
+                    <p>
+                        Enter the full organization address above, then search and choose the
+                        matching result. The system calculates latitude and longitude for you.
+                        Address searches are sent to Photon by Komoot.
+                    </p>
+                    <button
+                        id="ngoAddressSearchButton"
+                        type="button"
+                        class="dashboard-action-button"
+                    >
+                        Search address
+                    </button>
+                    <ul
+                        id="ngoAddressSearchResults"
+                        class="ngo-address-search-results"
+                        aria-label="Organization address search results"
+                    ></ul>
+                    <p id="ngoLocationMessage" role="status" aria-live="polite">
+                        Search for and select the correct organization address.
+                    </p>
+                    <p id="ngoCoordinatesSummary" class="ngo-coordinates-summary"></p>
+                    <input type="hidden" id="ngoLatitude">
+                    <input type="hidden" id="ngoLongitude">
+                </div>
+                <label class="profile-description">
+                    Description
+                    <textarea id="ngoDescription" rows="3" maxlength="1000"></textarea>
+                </label>
+                <div class="ngo-profile-actions">
+                    <button type="submit" class="dashboard-action-button" disabled>Save organization details</button>
+                    <p id="ngoProfileMessage" role="status" aria-live="polite"></p>
+                </div>
+            </form>
+        </section>
+
+
+        <!-- QUICK ACTION + NOTIFICATION -->
+
+        <section class="dashboard-top-grid">
+
+
+            <div class="quick-action-card">
+
+                <div>
+
+                    <span class="card-label">
+                        HELP YOUR COMMUNITY
+                    </span>
+
+                    <h2>
+                        Find surplus food nearby.
+                    </h2>
+
+                    <p>
+                        Browse food donations submitted by
+                        restaurants, hotels and individuals.
+                    </p>
+
+                </div>
+
+                <a href="#available-food"
+                   class="dashboard-action-button">
+
+                    🔍 Find Available Food
+
+                </a>
+
+            </div>
+
+
+            <div class="notification-card"
+                 id="notifications">
+
+                <div class="card-heading">
+
+                    <h3>
+                        🔔 Notifications
+                    </h3>
+
+                    <button class="volunteer-refresh-button" type="button"
+                            onclick="loadNotifications()">Refresh</button>
+                    <span class="notification-count" id="notificationCount">0</span>
+
+                </div>
+
+                <p id="notificationFeedback" class="form-feedback" role="status"></p>
+                <div id="notificationList"><p>Loading notifications…</p></div>
+                <a class="dashboard-action-button" href="ngo-notifications.html">View all notifications</a>
+
+            </div>
+
+        </section>
+
+
+        <!-- AVAILABLE FOOD -->
+
+        <section class="recent-section"
+                 id="available-food">
+
+            <div class="section-heading-row">
+
+                <div>
+
+                    <span class="card-label">
+                        AVAILABLE DONATIONS
+                    </span>
+
+                    <h2>
+                        Food Available Near You
+                    </h2>
+                    <div class="food-search-box">
+
+    <input
+        type="text"
+        id="foodSearch"
+        placeholder="🔍 Search available food..."
+        oninput="filterAvailableFood()">
+
+    <select
+        id="foodTypeFilter"
+        onchange="filterAvailableFood()">
+
+        <option value="">All Food Types</option>
+        <option value="Cooked">Cooked Food</option>
+        <option value="Bakery">Bakery Items</option>
+        <option value="Fruit">Fruits</option>
+        <option value="Vegetable">Vegetables</option>
+        <option value="Packaged">Packaged Food</option>
+
+    </select>
+
+</div>
+
+                </div>
+
+                <button type="button" class="dashboard-action-button"
+                        onclick="refreshNGODashboard()">Refresh dashboard</button>
+            </div>
+
+
+            <div class="donation-table-wrapper">
+
+                <table class="donation-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Food</th>
+
+                            <th>Priority</th>
+
+                            <th>Quantity</th>
+
+                            <th>Remaining</th>
+
+                            <th>Location</th>
+
+                            <th>Best Before</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <!-- IMPORTANT:
+                         JavaScript fills this automatically -->
+
+                    <tbody id="availableFoodList">
+                        <tr>
+                            <td colspan="7" style="text-align:center;">
+                                Loading available donations…
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="recent-section" id="food-requests">
+            <div class="section-heading-row">
+                <div>
+                    <span class="card-label">FOOD NEEDS</span>
+                    <h2>My Food Requests</h2>
+                </div>
+                <a class="dashboard-action-button" href="need_food.html">Create food request</a>
+            </div>
+            <div class="donation-table-wrapper">
+                <table class="donation-table">
+                    <thead>
+                        <tr>
+                            <th>Food</th>
+                            <th>Quantity</th>
+                            <th>Servings</th>
+                            <th>Urgency · Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ngoFoodRequestList">
+                        <tr><td colspan="4">Loading your food requests…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- MY REQUESTS -->
+
+        <section class="recent-section"
+                 id="requests">
+
+            <div class="section-heading-row">
+
+                <div>
+
+                    <span class="card-label">
+                        REQUEST ACTIVITY
+                    </span>
+
+                    <h2>
+                        My Requests
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="donation-table-wrapper">
+
+                <table class="donation-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Donation</th>
+                            <th>Claim status</th>
+                            <th>Claimed</th>
+                            <th>Delivery</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="ngoRequestList">
+
+                        <tr>
+
+                            <td colspan="5"
+                                style="text-align:center;">
+
+                                Loading claims…
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <dialog id="ngoDeliveryDetailsDialog"
+                class="ngo-delivery-details"
+                aria-labelledby="ngoDeliveryDetailsTitle">
+            <div class="ngo-delivery-details-heading">
+                <h2 id="ngoDeliveryDetailsTitle">Delivery details</h2>
+                <button type="button"
+                        class="accept-button"
+                        onclick="closeNGODeliveryDetails()">
+                    Close
+                </button>
+            </div>
+            <dl id="ngoDeliveryDetailsList"></dl>
+        </dialog>
+
+        <!-- PICKUPS -->
+
+        <section class="recent-section"
+                 id="pickups">
+
+            <div class="section-heading-row">
+
+                <div>
+
+                    <span class="card-label">
+                        PICKUP MANAGEMENT
+                    </span>
+
+                    <h2>
+                        Upcoming Pickups
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="donation-table-wrapper">
+
+                <table class="donation-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Food</th>
+
+                            <th>Location</th>
+
+                            <th>Pickup Status</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="pickupList">
+
+                        <tr>
+
+                            <td colspan="3"
+                                style="text-align:center;">
+
+                                Loading deliveries…
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- ROUTE OPTIMIZATION MAP -->
+
+<section class="recent-section"
+         id="route">
+
+    <div class="section-heading-row">
+
+        <div>
+
+            <span class="card-label">
+                ROUTE OPTIMIZATION
+            </span>
+
+            <h2>
+                🗺️ Food Pickup Route
+            </h2>
+
+            <p>
+                Plan an optimized route for your organization's scheduled self-pickups.
+            </p>
+
+        </div>
+
+    </div>
+
+    <p class="delivery-route-picker">
+        <strong>Route type:</strong> NGO self-pickups
+    </p>
+
+    <label class="delivery-route-picker" for="deliverySelector">
+        Select deliveries
+        <select id="deliverySelector" multiple size="5"
+                aria-describedby="routePlannerHelp">
+            <option value="" disabled>Loading deliveries…</option>
+        </select>
+    </label>
+    <p id="routePlannerHelp" class="route-planner-help">
+        Select scheduled self-pickups; the route starts and ends at your organization.
+    </p>
+    <button id="optimizeDeliveryRouteButton" class="route-optimize-button"
+            type="button" onclick="optimizeSelectedDeliveryRoute()">
+        Optimize selected route
+    </button>
+
+    <div id="routeMap"></div>
+
+    <div class="route-info">
+
+        <div>
+            <strong>Distance</strong>
+            <span id="routeDistance">—</span>
+        </div>
+
+        <div>
+            <strong>Travel Time</strong>
+            <span id="routeTime">—</span>
+        </div>
+
+        <div>
+            <strong>Status</strong>
+            <span id="routeStatus" role="status" aria-live="polite">
+                Select deliveries to plan a route.
+            </span>
+        </div>
+
+    </div>
+    <ol id="routeStopOrder" class="route-stop-order" aria-live="polite"></ol>
+
+</section>
+
+
+        <!-- IMPACT -->
+
+        <section class="impact-card"
+                 id="impact">
+
+            <div class="impact-content">
+
+                <span class="card-label">
+                    COMMUNITY IMPACT
+                </span>
+
+                <h2>
+                    Together, we're feeding communities 🌱
+                </h2>
+
+                <p>
+                    Every accepted donation helps reduce food
+                    waste and provide meals to people in need.
+                </p>
+
+            </div>
+
+
+            <div class="impact-number">
+
+                <strong id="ngoImpactMeals">
+                    0
+                </strong>
+
+                <span>
+                    meals received
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+<script id="app-script" src="script.js"></script>
+<script src="map-provider.js"></script>
+    
+
+</body>
+
+</html>

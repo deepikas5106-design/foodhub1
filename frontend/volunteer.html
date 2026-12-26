@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage volunteer deliveries with FoodHub.">
+    <title>Volunteer Dashboard | FoodHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-body volunteer-dashboard">
+    <aside class="sidebar">
+        <div class="dashboard-logo">
+            <span class="foodhub-brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M20.5 3.5C11.3 3.5 5 6.2 5 13.1c0 3.4 2.2 5.4 5.1 5.4 7 0 9.7-6.1 10.4-15Z" />
+                    <path d="M3.5 21c2.4-5.3 6.1-8.8 11.4-11.4" />
+                </svg>
+            </span>
+            <span class="foodhub-brand-name">Food<span>Hub</span></span>
+        </div>
+        <nav class="sidebar-nav" aria-label="Volunteer dashboard">
+            <a class="active" href="#overview">📊 Dashboard</a>
+            <a href="#available-deliveries">📦 Available deliveries</a>
+            <a href="#my-deliveries">🚚 My deliveries</a>
+            <a href="#delivery-route">🗺️ Plan a route</a>
+            <a href="#volunteer-notifications">🔔 Notifications</a>
+            <a href="#volunteer-profile">👤 Volunteer profile</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="index.html">🏠 Back to website</a>
+            <a href="login.html" onclick="logoutUser()">🚪 Logout</a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-header" id="overview">
+            <div>
+                <p class="dashboard-welcome">VOLUNTEER DASHBOARD</p>
+                <h1>Your deliveries, step by step</h1>
+                <p>Accept a pickup, update its progress, and help food reach the community.</p>
+            </div>
+            <div class="dashboard-profile">
+                <div class="profile-avatar" aria-hidden="true">🚴</div>
+                <div>
+                    <strong id="volunteerDisplayName">Community volunteer</strong>
+                    <span>Delivery partner</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="recent-section" id="available-deliveries">
+            <div class="section-heading-row">
+                <div>
+                    <span class="card-label">READY TO CLAIM</span>
+                    <h2>Available deliveries</h2>
+                    <p>Accept a pending delivery to add it to your active list.</p>
+                </div>
+                <button class="volunteer-refresh-button" type="button"
+                        onclick="loadAvailableDeliveries()">Refresh</button>
+            </div>
+            <div id="availableDeliveryList" class="volunteer-delivery-grid" aria-live="polite">
+                <p class="volunteer-empty-state">Loading available deliveries…</p>
+            </div>
+        </section>
+
+        <section class="recent-section" id="my-deliveries">
+            <div class="section-heading-row">
+                <div>
+                    <span class="card-label">YOUR DELIVERY QUEUE</span>
+                    <h2>My deliveries</h2>
+                    <p>Each delivery shows the next action allowed by its current status.</p>
+                </div>
+                <button class="volunteer-refresh-button" type="button"
+                        onclick="loadMyDeliveries()">Refresh</button>
+            </div>
+            <div id="myDeliveryList" class="volunteer-delivery-grid" aria-live="polite">
+                <p class="volunteer-empty-state">Loading your deliveries…</p>
+            </div>
+            <p id="pickupQRStatus" class="form-feedback" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="recent-section" id="delivery-route">
+            <div class="section-heading-row">
+                <div>
+                    <span class="card-label">MULTI-STOP DELIVERY ROUTE</span>
+                    <h2>Plan a pickup route</h2>
+                    <p>Select active deliveries assigned to you. Optimize selected route asks OSRM for an ordered road route that visits each pickup and ends at the shared NGO destination. Its ordering uses a routing heuristic and is not guaranteed to be the shortest possible route. Changing the selection recalculates the route.</p>
+                </div>
+            </div>
+            <label class="delivery-route-picker" for="deliverySelector">
+                Your active volunteer deliveries
+                <select id="deliverySelector" multiple size="5"
+                        aria-describedby="routePlannerHelp">
+                    <option value="" disabled>Loading deliveries…</option>
+                </select>
+            </label>
+            <p id="routeSelectionSummary" class="route-planner-help" role="status" aria-live="polite">
+                No deliveries selected.
+            </p>
+            <p id="routePlannerHelp" class="route-planner-help">
+                Select one or more deliveries for the same NGO. Deliveries going to different NGOs cannot share a route.
+            </p>
+            <button id="optimizeDeliveryRouteButton" class="route-optimize-button"
+                    type="button" onclick="optimizeSelectedDeliveryRoute()">
+                Optimize selected route
+            </button>
+            <div id="routeMap" aria-label="Optimized delivery route map"></div>
+            <div class="route-info">
+                <div>
+                    <strong>Distance</strong>
+                    <span id="routeDistance">—</span>
+                </div>
+                <div>
+                    <strong>Travel time</strong>
+                    <span id="routeTime">—</span>
+                </div>
+                <div>
+                    <strong>Status</strong>
+                    <span id="routeStatus" role="status" aria-live="polite">
+                        Select deliveries to plan a route.
+                    </span>
+                </div>
+            </div>
+            <ol id="routeStopOrder" class="route-stop-order" aria-live="polite"></ol>
+        </section>
+
+        <section class="recent-section" id="volunteer-notifications">
+            <div class="section-heading-row">
+                <div>
+                    <span class="card-label">DELIVERY UPDATES</span>
+                    <h2>Notifications</h2>
+                    <p>Updates about delivery assignments and handoffs.</p>
+                </div>
+                <button class="volunteer-refresh-button" type="button"
+                        onclick="loadNotifications()">Refresh</button>
+                <span class="notification-count" id="notificationCount">0</span>
+            </div>
+            <p id="notificationFeedback" class="form-feedback" role="status"></p>
+            <div id="notificationList" class="volunteer-notifications" aria-live="polite">
+                <p class="volunteer-empty-state">Loading notifications…</p>
+            </div>
+        </section>
+
+        <section class="recent-section ngo-profile-section" id="volunteer-profile">
+            <div class="section-heading-row">
+                <div>
+                    <span class="card-label">YOUR DETAILS</span>
+                    <h2>Volunteer profile</h2>
+                    <p>Keep your contact and general location details up to date.</p>
+                </div>
+            </div>
+            <form id="volunteerProfileForm" class="ngo-profile-form" data-profile-exists="false">
+                <label>
+                    Vehicle type
+                    <input id="vehicleType" type="text" maxlength="50" placeholder="e.g. Bicycle">
+                </label>
+                <label>
+                    Phone
+                    <input id="volunteerPhone" type="tel" maxlength="20" autocomplete="tel">
+                </label>
+                <label>
+                    City
+                    <input id="volunteerCity" type="text" maxlength="100" autocomplete="address-level2">
+                </label>
+                <div>
+                    <button id="volunteerUseLocation" class="dashboard-action-button"
+                            type="button">Use my location</button>
+                    <p class="form-feedback">Allow location access to fill your coordinates automatically.</p>
+                </div>
+                <label>
+                    Latitude <span>(filled from your location)</span>
+                    <input id="volunteerLatitude" type="number" min="-90" max="90" step="any">
+                </label>
+                <label>
+                    Longitude <span>(filled from your location)</span>
+                    <input id="volunteerLongitude" type="number" min="-180" max="180" step="any">
+                </label>
+                <div class="ngo-profile-actions">
+                    <button type="submit" class="dashboard-action-button">Save volunteer profile</button>
+                    <p id="volunteerProfileMessage" class="form-feedback" role="status" aria-live="polite"></p>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script id="app-script" src="script.js"></script>
+    <script src="map-provider.js"></script>
+</body>
+
+</html>
