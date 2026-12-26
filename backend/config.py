@@ -6,15 +6,27 @@ BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 INSTANCE_DIR = os.path.join(BASE_DIR, "instance")
 os.makedirs(INSTANCE_DIR, exist_ok=True)
 
-# Use PostgreSQL online and SQLite locally
-database_url = os.getenv("DATABASE_URL")
+def normalize_database_url(database_url):
+    if not database_url:
+        return database_url
 
-if database_url and database_url.startswith("postgres://"):
-    database_url = database_url.replace(
-        "postgres://",
-        "postgresql://",
-        1
-    )
+    if database_url.startswith("postgres://"):
+        database_url = "postgresql://" + database_url[len("postgres://"):]
+    if database_url.startswith("postgresql+psycopg://"):
+        return (
+            "postgresql+psycopg2://"
+            + database_url[len("postgresql+psycopg://"):]
+        )
+    if database_url.startswith("postgresql://"):
+        return (
+            "postgresql+psycopg2://"
+            + database_url[len("postgresql://"):]
+        )
+    return database_url
+
+
+# Use PostgreSQL online and SQLite locally.
+database_url = normalize_database_url(os.getenv("DATABASE_URL"))
 
 
 def env_flag(name, default=False):

@@ -1,7 +1,33 @@
 import pytest
 
 from app import create_app
+from config import normalize_database_url
 from models import User
+
+
+@pytest.mark.parametrize(
+    ("database_url", "expected"),
+    [
+        (
+            "postgres://user:password@host/database",
+            "postgresql+psycopg2://user:password@host/database",
+        ),
+        (
+            "postgresql://user:password@host/database",
+            "postgresql+psycopg2://user:password@host/database",
+        ),
+        (
+            "postgresql+psycopg://user:password@host/database",
+            "postgresql+psycopg2://user:password@host/database",
+        ),
+        (
+            "postgresql+psycopg2://user:password@host/database",
+            "postgresql+psycopg2://user:password@host/database",
+        ),
+    ],
+)
+def test_postgres_urls_use_installed_psycopg2_driver(database_url, expected):
+    assert normalize_database_url(database_url) == expected
 
 
 @pytest.mark.parametrize(
