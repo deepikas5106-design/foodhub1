@@ -55,7 +55,7 @@ def test_public_registration_cannot_create_admin_accounts(client):
     )
     assert response.status_code == 403
     assert response.get_json()["success"] is False
-    assert "local development server" in response.get_json()["error"].lower()
+    assert "deployment administrator" in response.get_json()["error"].lower()
     assert client.post(
         "/api/auth/login",
         json={
@@ -63,6 +63,70 @@ def test_public_registration_cannot_create_admin_accounts(client):
             "password": "TestPass123",
         },
     ).status_code == 401
+
+
+def test_admin_bootstrap_requires_configured_key(client):
+    response = client.post(
+        "/api/auth/register",
+        json={
+            "name": "Untrusted Admin",
+            "email": "untrusted-admin@test.com",
+            "password": "TestPass123",
+            "role": "admin",
+            "admin_bootstrap_key": "guess",
+        },
+    )
+    assert response.status_code == 403
+    assert "deployment administrator" in response.get_json()["error"].lower()
+
+
+def test_admin_bootstrap_rejects_incorrect_key(client):
+    client.application.config["ADMIN_BOOTSTRAP_KEY"] = (
+        "test-only-high-entropy-bootstrap-key"
+    )
+    response = client.post(
+        "/api/auth/register",
+        json={
+            "name": "Untrusted Admin",
+            "email": "wrong-key-admin@test.com",
+            "password": "TestPass123",
+            "role": "admin",
+            "admin_bootstrap_key": "incorrect",
+        },
+    )
+    assert response.status_code == 403
+    assert "invalid" in response.get_json()["error"].lower()
+
+
+def test_admin_bootstrap_key_creates_only_the_first_admin(client):
+    client.application.config["ADMIN_BOOTSTRAP_KEY"] = (
+        "test-only-high-entropy-bootstrap-key"
+    )
+    first_response = client.post(
+        "/api/auth/register",
+        json={
+            "name": "First Admin",
+            "email": "first-admin@test.com",
+            "password": "TestPass123",
+            "role": "admin",
+            "admin_bootstrap_key": "test-only-high-entropy-bootstrap-key",
+        },
+    )
+    assert first_response.status_code == 201
+    assert first_response.get_json()["data"]["role"] == "admin"
+
+    second_response = client.post(
+        "/api/auth/register",
+        json={
+            "name": "Second Admin",
+            "email": "second-admin@test.com",
+            "password": "TestPass123",
+            "role": "admin",
+            "admin_bootstrap_key": "test-only-high-entropy-bootstrap-key",
+        },
+    )
+    assert second_response.status_code == 403
+    assert "already complete" in second_response.get_json()["error"].lower()
 
 
 @pytest.mark.parametrize("role", ["donor", "ngo", "volunteer", "admin"])
@@ -121,7 +185,7 @@ def test_debug_admin_registration_rejects_non_local_requests(client):
         environ_base={"REMOTE_ADDR": "192.0.2.10"},
     )
     assert response.status_code == 403
-    assert "local development server" in response.get_json()["error"].lower()
+    assert "deployment administrator" in response.get_json()["error"].lower()
 
 
 def test_registered_donor_can_login_and_submit_a_geolocated_donation(client):

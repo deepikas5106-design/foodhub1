@@ -458,6 +458,37 @@ const registerForm =
 
 
 if (registerForm) {
+    const registerRoleElement =
+        document.getElementById("accountType");
+    const adminBootstrapField =
+        document.getElementById("adminBootstrapField");
+    const adminBootstrapKeyElement =
+        document.getElementById("adminBootstrapKey");
+
+    function updateAdminBootstrapField() {
+        const isAdmin =
+            registerRoleElement &&
+            normalizeRole(registerRoleElement.value) === "admin";
+
+        if (adminBootstrapField) {
+            adminBootstrapField.hidden = !isAdmin;
+        }
+        if (adminBootstrapKeyElement) {
+            adminBootstrapKeyElement.required = Boolean(isAdmin);
+            if (!isAdmin) {
+                adminBootstrapKeyElement.value = "";
+            }
+        }
+    }
+
+    if (registerRoleElement) {
+        registerRoleElement.addEventListener(
+            "change",
+            updateAdminBootstrapField
+        );
+        updateAdminBootstrapField();
+    }
+
     registerForm.addEventListener(
         "submit",
         async function (event) {
@@ -525,6 +556,11 @@ if (registerForm) {
             const role =
                 roleElement
                     ? roleElement.value
+                    : "";
+
+            const adminBootstrapKey =
+                adminBootstrapKeyElement
+                    ? adminBootstrapKeyElement.value
                     : "";
 
             const password =
@@ -655,6 +691,10 @@ if (registerForm) {
                                 email: email,
                                 password: password,
                                 role: normalizeRole(role),
+                                admin_bootstrap_key:
+                                    normalizeRole(role) === "admin"
+                                        ? adminBootstrapKey
+                                        : "",
                                 phone: phone,
                                 address: address,
                                 city: city,
@@ -697,6 +737,7 @@ if (registerForm) {
 
 
                 registerForm.reset();
+                updateAdminBootstrapField();
 
 
                 setTimeout(

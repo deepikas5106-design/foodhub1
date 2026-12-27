@@ -1,4 +1,7 @@
+import hmac
+
 from flask import Blueprint, current_app, jsonify, request
+from sqlalchemy import text
 
 from flask_jwt_extended import (
     create_access_token,
@@ -66,17 +69,47 @@ def register():
         role = "donor"
 
     if role == "admin":
-        if (
-            not current_app.debug
-            or request.remote_addr not in {"127.0.0.1", "::1"}
-        ):
-            return jsonify({
-                "success": False,
-                "error": (
-                    "Administrator registration is only available from "
-                    "the local development server."
-                ),
-            }), 403
+        is_local_debug_request = (
+            current_app.debug
+            and request.remote_addr in {"127.0.0.1", "::1"}
+        )
+        if not is_local_debug_request:
+            bootstrap_key = current_app.config.get(
+                "ADMIN_BOOTSTRAP_KEY",
+                "",
+            )
+            provided_key = data.get("admin_bootstrap_key")
+            if (
+                not isinstance(bootstrap_key, str)
+                or len(bootstrap_key) < 32
+            ):
+                return jsonify({
+                    "success": False,
+                    "error": (
+                        "Administrator setup is not securely configured. "
+                        "Ask the deployment administrator."
+                    ),
+                }), 403
+            if (
+                not isinstance(provided_key, str)
+                or not hmac.compare_digest(provided_key, bootstrap_key)
+            ):
+                return jsonify({
+                    "success": False,
+                    "error": "Invalid one-time administrator setup key.",
+                }), 403
+            if db.engine.dialect.name == "postgresql":
+                db.session.execute(text(
+                    f"LOCK TABLE {User.__tablename__} "
+                    "IN SHARE ROW EXCLUSIVE MODE"
+                ))
+            if User.query.filter_by(role="admin").first():
+                return jsonify({
+                    "success": False,
+                    "error": (
+                        "Initial administrator setup is already complete."
+                    ),
+                }), 403
     elif role not in ["donor", "ngo", "volunteer"]:
 
         return jsonify({

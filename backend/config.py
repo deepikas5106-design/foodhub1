@@ -61,6 +61,7 @@ class Config:
     MAX_CONTENT_LENGTH = 5 * 1024 * 1024
     INITIALIZE_DATABASE = env_flag("INITIALIZE_DATABASE")
     SEED_DEMO_USERS = env_flag("SEED_DEMO_USERS")
+    ADMIN_BOOTSTRAP_KEY = os.getenv("ADMIN_BOOTSTRAP_KEY", "")
     CORS_ORIGINS = tuple(
         origin.strip()
         for origin in os.getenv(

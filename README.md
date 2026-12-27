@@ -54,7 +54,7 @@ Open `http://127.0.0.1:8000` in a browser. Keep the backend and frontend termina
 
 The normal `python app.py` startup initializes the configured SQLite database additively and seeds default demo users. The configured database is `backend\instance\surplus_food.db`; preserve it and back it up before running the application. Do not run `backend\seed.py` against a database containing real data: it creates demo accounts in the configured database.
 
-The local demo accounts use fixed, publicly documented-in-source passwords, and the application has development fallback secret keys. **Do not expose this default setup to a network or use it for production.** The Render Blueprint generates deployment secrets and disables demo-user seeding. The registration form offers an Administrator account type for local demonstrations only: the backend accepts admin registration only in Flask debug mode from a loopback address. Provision production admins from the trusted Render Shell with `python backend/create_admin.py`. Login access tokens last two hours. “Remember Me” controls whether the browser stores the token persistently; without it, session storage is generally cleared when its tab or window closes.
+The local demo accounts use fixed, publicly documented-in-source passwords, and the application has development fallback secret keys. **Do not expose this default setup to a network or use it for production.** The Render Blueprint generates deployment secrets and disables demo-user seeding. Public admin registration is disabled by default. To create the first production admin without direct database access, temporarily configure a strong `ADMIN_BOOTSTRAP_KEY` secret in the hosting environment; the registration API accepts it only while no admin exists. Remove the setting after creating the account. The trusted `backend/create_admin.py` script is another option when run from an environment connected to the deployment database. Login access tokens last two hours. “Remember Me” controls whether the browser stores the token persistently; without it, session storage is generally cleared when its tab or window closes.
 
 Existing databases receive additive compatibility columns during initialized startup; the application does not drop existing tables. The QR migration adds nullable delivery columns for the token hash, expiry, and use timestamp.
 
@@ -65,7 +65,26 @@ The root `render.yaml` Blueprint creates one Flask web service serving both the 
 1. Push the project to a GitHub repository. The root `.gitignore` excludes virtual environments, local databases, and `.env` files; do not upload your local SQLite database or real secrets.
 2. In Render, choose **New → Blueprint**, connect the repository, and apply the `render.yaml` Blueprint. Review the resources before confirming.
 3. Wait for the `foodhub` service to deploy. Open its `onrender.com` URL; `/api/health` should return a healthy response. The database starts empty, so local accounts and donations are not copied.
-4. Register donor, NGO, and volunteer accounts through the site. To create an admin, open the service's Shell in Render and run `python backend/create_admin.py`; it asks for the name, email, and password without putting the password in the command.
+4. Register donor, NGO, and volunteer accounts through the site. To create the first admin through the site, generate a random secret (for example, with `python -c "import secrets; print(secrets.token_urlsafe(32))"`), add it as the `ADMIN_BOOTSTRAP_KEY` environment variable in the Render web service, and redeploy. Select **Administrator** on the registration form and enter the same key. After the admin account is created, remove `ADMIN_BOOTSTRAP_KEY` from the Render service environment and redeploy; the backend also refuses further bootstrap registration once an admin exists. Never commit or share the key. If the Render service has Shell access, `python backend/create_admin.py` is an alternative.
+
+   For direct database provisioning from a trusted Windows machine, Render's free web services do not provide Shell access, and local endpoint-protection policy might block PostgreSQL drivers. If the machine permits the driver, run:
+
+   ```powershell
+   $secureUrl = Read-Host "Render External Database URL" -AsSecureString
+   $urlPointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureUrl)
+   Push-Location backend
+   try {
+       $env:DATABASE_URL = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($urlPointer)
+       .\.venv\Scripts\python.exe create_admin.py
+   }
+   finally {
+       Remove-Item Env:DATABASE_URL -ErrorAction SilentlyContinue
+       [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($urlPointer)
+       Pop-Location
+   }
+   ```
+
+   Get the **External Database URL** from the PostgreSQL database's **Connect** page in Render and paste it into the secure prompt; do not commit or share it. This assumes the project's dependencies are installed in `backend\.venv` as described above. The script prompts for the admin name, email, and password, and writes the account to the deployed database. For a paid web service with Shell access, you can instead run `python backend/create_admin.py` in the service Shell, where Render provides the database environment variables.
 
 The Blueprint uses Render's free web-service and Postgres plans for a demo. Free web services can sleep when idle, and free Postgres databases expire after 30 days; use a paid persistent database/service if the deployment must retain data or stay responsive for a staff demonstration. Render plan availability and limits can change.
 

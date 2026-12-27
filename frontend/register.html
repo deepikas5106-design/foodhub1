@@ -210,11 +210,26 @@
                                 </option>
 
                                 <option value="admin">
-                                    🛡️ Administrator
+                                    🛡️ Administrator (setup key required)
                                 </option>
 
                             </select>
 
+                        </div>
+
+                        <div class="form-field" id="adminBootstrapField" hidden>
+                            <label for="adminBootstrapKey">
+                                One-time administrator setup key
+                            </label>
+                            <input
+                                type="password"
+                                id="adminBootstrapKey"
+                                name="adminBootstrapKey"
+                                autocomplete="off"
+                                placeholder="Enter the key set by the deployment owner">
+                            <small>
+                                This key is required to create the first administrator account.
+                            </small>
                         </div>
 
                         <!-- EMAIL + PHONE -->
